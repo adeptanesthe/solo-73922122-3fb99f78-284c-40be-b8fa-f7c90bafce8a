@@ -8,7 +8,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from typing import Iterable
 
-from .domain import Leg, SettlementResult, calculate
+from .domain import Leg, SettlementResult, calculate, result_summary
 
 
 def utcnow() -> datetime:
@@ -26,6 +26,7 @@ class ReportEvent:
     rejected_lots: int
     feasible: bool
     minimum_top_up_cents: int | None
+    summary: str = field(default="")
 
 
 @dataclass
@@ -118,6 +119,7 @@ class Store:
             new_legs = apply_cumulative_reports(scenario.legs, updates)
             candidate = replace(scenario, legs=new_legs)
             result = candidate.evaluate()
+            summary = result_summary(result)
 
             events: list[ReportEvent] = []
             seq = scenario.next_seq
@@ -134,6 +136,7 @@ class Store:
                         rejected_lots=leg.rejected_lots,
                         feasible=result.feasible,
                         minimum_top_up_cents=result.minimum_top_up_cents,
+                        summary=summary,
                     )
                 )
                 seq += 1

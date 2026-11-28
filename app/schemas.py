@@ -266,6 +266,13 @@ class ReportRecordOut(BaseModel):
     submitted_rejected_lots: int | None
     feasible: bool
     minimum_top_up_cents: int | None
+    summary: str = Field(
+        default="",
+        description=(
+            "该次回报按本单更新后条件试算的摘要：可行时记录最少补款与追加行权手数，"
+            "无解时记录 share_shortfall 与各批最好期末持股"
+        ),
+    )
 
 
 class ReportHistoryOut(BaseModel):

@@ -179,6 +179,7 @@ def _report_out(event: ReportEvent) -> ReportRecordOut:
         submitted_rejected_lots=event.submitted_rejected_lots,
         feasible=event.feasible,
         minimum_top_up_cents=event.minimum_top_up_cents,
+        summary=event.summary,
     )
 
 
